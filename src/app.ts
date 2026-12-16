@@ -11,7 +11,7 @@ const app = express();
 const uploadDir = process.env.UPLOAD_DIR || "./uploads";
 
 app.use(cors({ origin: process.env.CORS_ORIGIN || "*" }));
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "100mb" }));
 app.use("/uploads", express.static(path.resolve(uploadDir)));
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
