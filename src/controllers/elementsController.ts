@@ -25,6 +25,7 @@ export const create = (req: Request, res: Response, next: NextFunction) => {
       descriptionBase,
       safety,
       videoUrl,
+      videos,
       photos,
       mainPhoto,
     } = req.body;
@@ -48,6 +49,7 @@ export const create = (req: Request, res: Response, next: NextFunction) => {
       descriptionBase,
       safety,
       videoUrl,
+      videos: videos || [],
       photos: photos || [],
       mainPhoto,
     });

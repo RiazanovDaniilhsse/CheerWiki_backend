@@ -4,6 +4,7 @@ import { CheerElement } from "../types";
 const rowToElement = (row: any): CheerElement => ({
   ...row,
   photos: JSON.parse(row.photos || "[]"),
+  videos: JSON.parse(row.videos || "[]"),
 });
 
 export const getAll = (): CheerElement[] => {
@@ -21,8 +22,8 @@ export const create = (data: Omit<CheerElement, "id">): CheerElement => {
   const element: CheerElement = { id, ...data };
   db.prepare(
     `
-    INSERT INTO elements (id, title, englishTitle, level, category, descriptionFlyer, descriptionBase, safety, videoUrl, photos, mainPhoto)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO elements (id, title, englishTitle, level, category, descriptionFlyer, descriptionBase, safety, videoUrl, videos, photos, mainPhoto)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `,
   ).run(
     element.id,
@@ -34,6 +35,7 @@ export const create = (data: Omit<CheerElement, "id">): CheerElement => {
     element.descriptionBase,
     element.safety,
     element.videoUrl || null,
+    JSON.stringify(element.videos || []),
     JSON.stringify(element.photos || []),
     element.mainPhoto || null,
   );

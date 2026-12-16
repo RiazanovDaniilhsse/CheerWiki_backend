@@ -11,6 +11,7 @@ export interface CheerElement {
   descriptionBase: string;
   safety: string;
   videoUrl?: string;
+  videos?: string[];
   photos: string[];
   mainPhoto?: string;
 }

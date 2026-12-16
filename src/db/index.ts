@@ -27,5 +27,10 @@ db.exec(`
     mainPhoto TEXT
   );
 `);
+try {
+  db.exec(`ALTER TABLE elements ADD COLUMN videos TEXT NOT NULL DEFAULT '[]'`);
+} catch {
+  // колонка уже существует — игнорируем
+}
 
 export default db;
