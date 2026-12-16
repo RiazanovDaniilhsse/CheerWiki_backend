@@ -23,6 +23,7 @@ db.exec(`
     descriptionBase TEXT NOT NULL,
     safety TEXT NOT NULL,
     videoUrl TEXT,
+    videos TEXT NOT NULL DEFAULT '[]',
     photos TEXT NOT NULL DEFAULT '[]',
     mainPhoto TEXT
   );
