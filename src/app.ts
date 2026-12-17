@@ -4,7 +4,6 @@ import dotenv from "dotenv";
 import path from "path";
 import elementsRouter from "./routes/elements";
 import { errorHandler } from "./middleware/errorHandler";
-
 dotenv.config();
 
 const app = express();

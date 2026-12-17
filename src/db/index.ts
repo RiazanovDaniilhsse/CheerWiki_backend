@@ -1,7 +1,6 @@
 import Database from "better-sqlite3";
 import path from "path";
 import fs from "fs";
-
 const dbPath = process.env.DB_PATH || "./data/cheerwiki.db";
 const dbDir = path.dirname(dbPath);
 
@@ -33,5 +32,4 @@ try {
 } catch {
   // колонка уже существует — игнорируем
 }
-
 export default db;
