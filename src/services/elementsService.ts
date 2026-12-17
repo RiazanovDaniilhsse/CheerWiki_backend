@@ -54,7 +54,7 @@ export const update = (
     UPDATE elements SET
       title = ?, englishTitle = ?, level = ?, category = ?,
       descriptionFlyer = ?, descriptionBase = ?, safety = ?,
-      videoUrl = ?, photos = ?, mainPhoto = ?
+      videoUrl = ?, videos = ?, photos = ?, mainPhoto = ?
     WHERE id = ?
   `,
   ).run(
@@ -66,6 +66,7 @@ export const update = (
     updated.descriptionBase,
     updated.safety,
     updated.videoUrl || null,
+    JSON.stringify(updated.videos || []),
     JSON.stringify(updated.photos || []),
     updated.mainPhoto || null,
     id,
